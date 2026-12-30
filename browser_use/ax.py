@@ -610,6 +610,7 @@ class AxHelpers:
 						'' if checked is None else 'unchecked' if checked == 'false' else 'checked',
 						'' if expanded is None else 'expanded' if expanded else 'collapsed',
 						'selected' if prop(n, 'selected') else '',
+						'required' if prop(n, 'required') else '',
 						# Chrome flags aria-disabled too, but only native disabled stops input: those are never focusable.
 						'disabled' if prop(n, 'disabled') and not prop(n, 'focusable') else '',
 						'focused' if prop(n, 'focused') else '',

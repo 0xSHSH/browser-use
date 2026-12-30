@@ -18,6 +18,10 @@ from browser_use.llm import GATEWAY_URL
 from browser_use.repl import Repl
 
 PAGES = {
+	'/required': """<input aria-label="Name" required>
+<input aria-label="City" aria-required="true">
+<input aria-label="Notes" aria-required="false">
+<input aria-label="Other">""",
 	'/form': """<title>Demo</title><h1>Book a trip</h1><p>Pick a city and a date.</p>
 <label for=city>City</label><input id=city value="Bern">
 <label><input type=checkbox checked> Flexible</label>
@@ -184,6 +188,16 @@ async def test_default_worker_has_no_bu(daemon, tmp_path, monkeypatch):
 
 
 # --- bu.state() ---
+
+
+async def test_state_required_fields(repl, site):
+	out, err = await cell(repl, f"new_tab('{site}/required'); bu.state()")
+	assert err is None, err
+	lines = ids(out).splitlines()
+	assert '[N] textbox "Name" required' in lines
+	assert '[N] textbox "City" required' in lines
+	assert '[N] textbox "Notes"' in lines
+	assert '[N] textbox "Other"' in lines
 
 
 async def test_state_format(repl, site):
